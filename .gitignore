@@ -1,0 +1,9 @@
+/bronze/
+*.parquet
+__pycache__/
+*.py[cod]
+.venv/
+.dagster/
+.env
+.env.*
+!.env.example

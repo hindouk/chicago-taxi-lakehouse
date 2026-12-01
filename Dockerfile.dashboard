@@ -1,0 +1,7 @@
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+RUN python -m pip install --no-cache-dir streamlit pandas pyarrow boto3==1.40.70
+COPY dashboard.py .
+
+CMD ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.port=8501"]

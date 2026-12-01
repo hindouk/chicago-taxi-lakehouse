@@ -1,0 +1,12 @@
+FROM python:3.12-slim-bookworm
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir pyspark==4.0.1 boto3==1.40.70
+
+WORKDIR /app
+
+RUN python -m pip install --no-cache-dir dagster==1.11.16 dagster-webserver==1.11.16
+COPY dagster_job.py ingest_bronze.py transform_silver.py transform_gold.py /app/
